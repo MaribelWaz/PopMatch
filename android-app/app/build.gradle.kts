@@ -51,4 +51,9 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation("androidx.navigation:navigation-compose:2.8.5") //Navegación con Jetpack Compose
+    implementation("androidx.compose.material:material-icons-extended:1.7.6") //Iconos extendidos de Material
+    implementation("com.squareup.retrofit2:retrofit:2.11.0") //Retrofit + Gson, peticiones HTTP a Python FastAPI y TMBD
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("io.coil-kt:coil-compose:2.7.0") //Carga de posters de TMBD en Compose
 }
