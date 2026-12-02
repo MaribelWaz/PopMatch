@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException, status
 import sqlite3
 import hashlib
 from database import init_db, get_db
-from schemas import UsuarioRegistro, UsuarioRespuesta
+from schemas import UsuarioRegistro, UsuarioRespuesta, UsuarioLogin
 
 init_db()
 
@@ -40,3 +40,28 @@ def registrar_usuario(datos: UsuarioRegistro, db: sqlite3.Connection = Depends(g
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="El nombre de usuario o el correo electrónico ya están registrados. Vaya a Inicio de sesión."
         )
+
+@app.post("/auth/login", response_model=UsuarioRespuesta)
+def iniciar_sesion(credenciales: UsuarioLogin, db: sqlite3.Connection = Depends(get_db)):
+    password_encriptada = hash_password(credenciales.password)
+    usuario = db.execute(
+        """
+        SELECT id, username, email, avatar_id, perfil_publico
+        FROM usuarios
+        WHERE email = ? AND password_hash = ?
+        """,
+        (credenciales.email.strip().lower(), password_encriptada)
+    ).fetchone()
+
+    if not usuario:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Credenciales incorrectas."
+        )
+    return UsuarioRespuesta(
+        id=usuario["id"],
+        username=usuario["username"],
+        email=usuario["email"],
+        avatar_id=usuario["avatar_id"],
+        perfil_publico=bool(usuario["perfil_publico"])
+    )
