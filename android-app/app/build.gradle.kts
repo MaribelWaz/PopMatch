@@ -56,4 +56,5 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0") //Retrofit + Gson, peticiones HTTP a Python FastAPI y TMBD
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("io.coil-kt:coil-compose:2.7.0") //Carga de posters de TMBD en Compose
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 }
