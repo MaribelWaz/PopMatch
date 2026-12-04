@@ -57,9 +57,13 @@ class AuthViewModel : ViewModel(){
         }
     }
 
-    fun registrarUsuario(username: String, email: String, password: String){
-        if(username.isBlank() || email.isBlank() || password.isBlank()){
+    fun registrarUsuario(username: String, email: String, password: String, confirmPassword: String){
+        if(username.isBlank() || email.isBlank() || password.isBlank() || confirmPassword.isBlank()){
             uiState = uiState.copy(errorMessage = "Completa todos los campos para poder registrarte.")
+            return
+        }
+        if (password != confirmPassword){
+            uiState = uiState.copy(errorMessage = "Las contraseñas no coinciden.")
             return
         }
         viewModelScope.launch{
