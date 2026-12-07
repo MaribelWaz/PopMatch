@@ -88,6 +88,7 @@ class AuthViewModel : ViewModel(){
                     )
                 }
             }catch (e: Exception){
+                e.printStackTrace()
                 uiState = uiState.copy(
                     isLoading = false,
                     errorMessage = "Error de conexión con el servidor."

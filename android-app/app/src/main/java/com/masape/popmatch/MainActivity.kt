@@ -1,15 +1,16 @@
 package com.masape.popmatch
 
+import com.masape.popmatch.ui.explore.ExploreScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -144,33 +145,39 @@ fun MainScaffold(
     ) { innerPadding ->
         Box(
             modifier = Modifier.fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
+                .padding(innerPadding)
         ){
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ){
-                Text(
-                    text= "Hola, @${usuario.username}",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text= "Pestaña actual: ${items[tabSeleccionada].label}",
-                    color= MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (tabSeleccionada == 4){
-                    Spacer(modifier = Modifier.height(24.dp))
-                    OutlinedButton(onClick = onCerrarSesion){
-                        Text("Cerrar Sesión")
+            when (tabSeleccionada) {
+                0 -> ExploreScreen()
+                else -> {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = "Hola, @${usuario.username}",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Pestaña actual: ${items[tabSeleccionada].label}",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        if (tabSeleccionada == 4) {
+                            Spacer(modifier = Modifier.height(24.dp))
+                            OutlinedButton(onClick = onCerrarSesion) {
+                                Text("Cerrar Sesión")
+                            }
+                        }
                     }
                 }
             }
         }
-
     }
-}
+    }
+
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
