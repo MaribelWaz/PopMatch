@@ -41,11 +41,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.masape.popmatch.data.model.TmbdMediaDto
 import com.masape.popmatch.data.model.UsuarioResponse
 import com.masape.popmatch.ui.auth.AuthViewModel
 import com.masape.popmatch.ui.auth.LoginScreen
 import com.masape.popmatch.ui.auth.RegisterScreen
 import com.masape.popmatch.ui.theme.PopMatchTheme
+import com.masape.popmatch.ui.explore.MediaDetailScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,8 +92,9 @@ private data class NavItem(val label: String, val icon: ImageVector)
 fun MainScaffold(
     usuario: UsuarioResponse,
     onCerrarSesion: () -> Unit
-){
-    var tabSeleccionada by remember{ mutableStateOf(0)}
+) {
+    var tabSeleccionada by remember { mutableStateOf(0) }
+    var mediaSeleccionada by remember { mutableStateOf<TmbdMediaDto?>(null) }
 
     val items = listOf(
         NavItem("Explorar", Icons.Default.Explore),
@@ -105,12 +108,15 @@ fun MainScaffold(
         bottomBar = {
             NavigationBar(
                 containerColor = MaterialTheme.colorScheme.surface
-            ){
+            ) {
                 items.forEachIndexed { index, item ->
                     val esSwipe = index == 2
                     NavigationBarItem(
                         selected = tabSeleccionada == index,
-                        onClick = { tabSeleccionada = index },
+                        onClick = {
+                            tabSeleccionada = index
+                            mediaSeleccionada = null
+                        },
                         icon = {
                             if (esSwipe) {
                                 Image(
@@ -146,29 +152,39 @@ fun MainScaffold(
         Box(
             modifier = Modifier.fillMaxSize()
                 .padding(innerPadding)
-        ){
-            when (tabSeleccionada) {
-                0 -> ExploreScreen()
-                else -> {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = "Hola, @${usuario.username}",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Pestaña actual: ${items[tabSeleccionada].label}",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        if (tabSeleccionada == 4) {
-                            Spacer(modifier = Modifier.height(24.dp))
-                            OutlinedButton(onClick = onCerrarSesion) {
-                                Text("Cerrar Sesión")
+        ) {
+            if (mediaSeleccionada != null) {
+                MediaDetailScreen(
+                    media = mediaSeleccionada!!,
+                    onBack = { mediaSeleccionada = null }
+                )
+            } else {
+                when (tabSeleccionada) {
+                    0 -> ExploreScreen(
+                        onMediaClick = { media -> mediaSeleccionada = media }
+                    )
+
+                    else -> {
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = "Hola, @${usuario.username}",
+                                style = MaterialTheme.typography.headlineSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "Pestaña actual: ${items[tabSeleccionada].label}",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (tabSeleccionada == 4) {
+                                Spacer(modifier = Modifier.height(24.dp))
+                                OutlinedButton(onClick = onCerrarSesion) {
+                                    Text("Cerrar Sesión")
+                                }
                             }
                         }
                     }
@@ -176,23 +192,22 @@ fun MainScaffold(
             }
         }
     }
-    }
-
-
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun MainScaffoldPreview() {
-    PopMatchTheme {
-        val usuarioDemo = UsuarioResponse(
-            id = 1,
-            username = "maribel",
-            email = "maribel@popmatch.app",
-            avatarId = 1,
-            perfilPublico = true
-        )
-        MainScaffold(
-            usuario = usuarioDemo,
-            onCerrarSesion = {}
-        )
-    }
 }
+
+    @Preview(showBackground = true, showSystemUi = true)
+    @Composable
+    fun MainScaffoldPreview() {
+        PopMatchTheme {
+            val usuarioDemo = UsuarioResponse(
+                id = 1,
+                username = "maribel",
+                email = "maribel@popmatch.app",
+                avatarId = 1,
+                perfilPublico = true
+            )
+            MainScaffold(
+                usuario = usuarioDemo,
+                onCerrarSesion = {}
+            )
+        }
+    }
