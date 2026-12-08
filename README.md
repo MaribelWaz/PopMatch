@@ -43,11 +43,26 @@ Desarrollado como Proyecto Intermodular de 2º de DAM (Desarrollo de Aplicacione
 
 ## ⚙️ Instalación y Puesta en Marcha
 
-### 1. Backend (Python + FastAPI)
-1. Abre una terminal en `backend-api/` e instala las dependencias:
-   ```bash
-   pip install -r requirements.txt
-  a. Con el emulador encendido, vincula el puerto 8000:
+Sigue estos pasos en orden para ejecutar el proyecto en local:
+
+1. **Configurar la clave de TMDB en Android Studio:**
+   * Abre la carpeta `android-app/` en **Android Studio** y espera a que finalice la primera sincronización de Gradle (esto generará automáticamente el archivo `local.properties` con la ruta de tu SDK).
+   * Abre el archivo `android-app/local.properties` y añade al final la clave proporcionada en la **memoria PDF de la entrega** (por seguridad no se incluye en el repositorio público):
+     ```properties
+     TMDB_API_KEY="pega_aqui_la_clave_del_pdf"
+     ```
+
+2. **Encender el emulador Android:**
+   * Inicia tu dispositivo virtual (AVD) desde Android Studio y espera a que cargue por completo antes de arrancar el servidor.
+
+3. **Arrancar el Backend (FastAPI + Túnel ADB):**
+   * **En Windows (automático):** Haz doble clic en el archivo `iniciar_popmatch.bat` situado en la raíz del proyecto.
+   * **En cualquier sistema (manual):** Abre una terminal dentro de `backend-api/` y ejecuta estos tres comandos:
+     ```bash
+     pip install -r requirements.txt
      adb reverse tcp:8000 tcp:8000
-  b. Arranca el servidor FastAPI:
-    uvicorn main:app --reload --host 0.0.0.0 --port 8000
+     uvicorn main:app --reload --host 0.0.0.0 --port 8000
+     ```
+
+4. **Ejecutar la aplicación móvil:**
+   * Vuelve a **Android Studio** y pulsa **Run 'app'** (`Shift + F10`).
