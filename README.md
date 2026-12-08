@@ -44,7 +44,10 @@ Desarrollado como Proyecto Intermodular de 2º de DAM (Desarrollo de Aplicacione
 ## ⚙️ Instalación y Puesta en Marcha
 
 ### 1. Backend (Python + FastAPI)
-```bash
-cd backend-api
-pip install -r requirements.txt
-uvicorn main:app --reload
+1. Abre una terminal en `backend-api/` e instala las dependencias:
+   ```bash
+   pip install -r requirements.txt
+  a. Con el emulador encendido, vincula el puerto 8000:
+     adb reverse tcp:8000 tcp:8000
+  b. Arranca el servidor FastAPI:
+    uvicorn main:app --reload --host 0.0.0.0 --port 8000
