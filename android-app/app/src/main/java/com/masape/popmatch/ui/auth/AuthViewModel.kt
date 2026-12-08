@@ -50,8 +50,7 @@ class AuthViewModel : ViewModel(){
                 }
             }catch (e: Exception){
                 uiState = uiState.copy(
-                    isLoading = false,
-                    errorMessage = "No se pudo conectar con el servidor. ¿Está FastAPI arrancado?"
+                    isLoading = false
                 )
             }
         }

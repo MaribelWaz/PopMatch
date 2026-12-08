@@ -109,7 +109,7 @@ fun MediaDetailScreen(
                         ) {
                             Text(
                                 text = if (media.tipoNormalizado == "TV") "SERIE" else "PELÍCULA",
-                                color= MaterialTheme.colorScheme.primary,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -124,7 +124,7 @@ fun MediaDetailScreen(
                             color = MaterialTheme.colorScheme.onBackground
                         )
 
-                        if (media.anioEstreno.isNotBlank()){
+                        if (media.anioEstreno.isNotBlank()) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = "Estreno: ${media.anioEstreno}",
@@ -150,13 +150,15 @@ fun MediaDetailScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text= "${String.format("%.1f", media.voteAverage ?: 0.0)} / 10",
+                                text = "${String.format("%.1f", media.voteAverage ?: 0.0)} / 10",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
                     }
+                }
+            }
                     Spacer(modifier = Modifier.height(24.dp))
 
                     Row(
@@ -215,6 +217,4 @@ fun MediaDetailScreen(
             }
         }
 
-    }
 
-}
